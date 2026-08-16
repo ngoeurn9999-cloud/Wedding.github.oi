@@ -1,18 +1,15 @@
-# Khmer Wedding Invitation
+# Khmer Wedding Invitation — Admin / Viewer
 
-GitHub Pages-ready static website.
+This version is designed for GitHub Pages + Supabase.
 
-## Deploy with GitHub Pages
+1. Create a Supabase project.
+2. Run `supabase-schema.sql` in Supabase SQL Editor.
+3. Create the Admin account in Supabase Dashboard → Authentication → Users.
+4. Open `index.html` and replace `YOUR_SUPABASE_URL` and `YOUR_SUPABASE_ANON_KEY`.
+5. Upload `index.html`, `.nojekyll`, and `supabase-schema.sql` to GitHub.
+6. Enable GitHub Pages from `main` / root.
 
-1. Create a GitHub repository.
-2. Upload `index.html` to the repository root.
-3. Open **Settings → Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**.
-5. Select the `main` branch and `/ (root)`.
-6. Save and wait for GitHub Pages to publish the site.
+Viewer: normal GitHub Pages URL.
+Admin: same URL with `#admin`.
 
-The website is a static HTML/CSS/JavaScript site and does not require a build step.
-
-## Important note
-
-The Admin data currently uses browser `localStorage`. This means changes made in one browser/device are not automatically stored in a central online database.
+The password is handled by Supabase Auth. Viewer has read-only access; only authenticated users can update the wedding row through Row Level Security.

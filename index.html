@@ -61,10 +61,49 @@ const save=()=>localStorage.setItem(KEY,JSON.stringify(data));
 const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 function fmtDate(x){if(!x)return '';let d=new Date(x+'T00:00');return new Intl.DateTimeFormat('km-KH',{day:'2-digit',month:'long',year:'numeric'}).format(d)}
 function cover(){return data.cover||'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500"><rect width="100%" height="100%" fill="#efe2c1"/><text x="50%" y="48%" text-anchor="middle" font-size="42" fill="#9a711d">សំបុត្រអាពាហ៍ពិពាហ៍</text><text x="50%" y="60%" text-anchor="middle" font-size="28" fill="#b88620">Wedding Invitation</text></svg>`)}
+
+const SUPABASE_URL='https://gjarayanexwotxxvodak.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_uJyZpeUO5NGRW4IcKhn2Sg_UywVudOl';
+async function loadSupabase(){
+  if(window.supabaseClient) return window.supabaseClient;
+  await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.onload=resolve;s.onerror=reject;document.head.appendChild(s)});
+  window.supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+  return window.supabaseClient;
+}
+async function showLogin(){
+  await loadSupabase();
+  document.getElementById('app').innerHTML=`<div class="admin" style="min-height:100vh;display:grid;place-items:center;background:#eef0df"><div class="panel" style="width:min(420px,92vw)"><h2 style="color:#5e6b34;text-align:center">Admin Login</h2><p class="small" style="text-align:center">សម្រាប់អ្នកគ្រប់គ្រងប៉ុណ្ណោះ</p><div class="field"><label>Email</label><input id="adminEmail" type="email" autocomplete="username"></div><div class="field" style="margin-top:12px"><label>Password</label><input id="adminPassword" type="password" autocomplete="current-password"></div><div class="actions"><button class="btn" onclick="adminLogin()">Login</button><a class="btn alt" href="#">← Website</a></div><div id="loginStatus"></div></div></div>`;
+}
+async function adminLogin(){
+  await loadSupabase();
+  const email=document.getElementById('adminEmail').value.trim();
+  const password=document.getElementById('adminPassword').value;
+  const {error}=await window.supabaseClient.auth.signInWithPassword({email,password});
+  if(error){document.getElementById('loginStatus').innerHTML='<div class="status" style="background:#fff0ef;color:#a94442">'+esc(error.message)+'</div>';return;}
+  location.hash='admin';
+  await showAdmin();
+}
+async function adminLogout(){
+  await loadSupabase();
+  await window.supabaseClient.auth.signOut();
+  location.hash='';
+  await loadRemoteData();
+  invitationRemote();
+}
+
+async function loadRemoteData(){
+ if(!window.supabaseClient) return;
+ const {data:row,error}=await window.supabaseClient.from('wedding_settings').select('data').eq('id',1).maybeSingle();
+ if(!error && row && row.data){data={...defaults,...row.data};}
+}
+
 function invitation(){
+ if(window.supabaseClient) loadRemoteData().then(()=>invitationRemote()); else invitationRemote(); return;
+}
+function invitationRemote(){
 document.getElementById('app').innerHTML=`
 <div class="page pattern">
-<div class="topbar"><b class="khmer">សំបុត្រអាពាហ៍ពិពាហ៍</b><button class="btn alt" onclick="showAdmin()">⚙ Admin</button></div>
+<div class="topbar"><b class="khmer">សំបុត្រអាពាហ៍ពិពាហ៍</b><a class="btn alt" href="#admin">⚙ Admin</a></div>
 <section class="hero"><div class="card">
 <div class="orn">❖ ❖ ❖</div><div class="subtitle khmer">សូមគោរពអញ្ជើញ</div>
 <h1 class="title khmer">សំបុត្រអាពាហ៍ពិពាហ៍</h1><img class="cover-img" src="${data.cover||cover()}" alt="Wedding">
@@ -94,10 +133,13 @@ document.getElementById('app').innerHTML=`
 </footer>
 </main></div>`;
 }
-function showAdmin(){
+async function showAdmin(){
+await loadSupabase();
+const {data:{user}}=await window.supabaseClient.auth.getUser();
+if(!user){await showLogin();return;}
 document.getElementById('app').innerHTML=`
-<div class="admin"><aside class="sidebar"><h2>Wedding Admin</h2><p class="small" style="color:#b9c5cc">គ្រប់គ្រងសំបុត្រអាពាហ៍ពិពាហ៍</p><div class="nav"><button class="active">⌂ Dashboard</button><button onclick="invitation()">♡ មើលសំបុត្រ</button><button onclick="document.getElementById('photo').click()">▣ រូបភាព</button><button onclick="shareInvitation()">↗ បង្កើត & Share</button></div></aside>
-<main class="adminmain"><div class="panel"><h1>ការកំណត់សំបុត្រ</h1><p class="small">ទិន្នន័យត្រូវបានរក្សាទុកក្នុង Browser របស់អ្នក។ អាច Export/Import ដើម្បីផ្ទេរទិន្នន័យ។</p>
+<div class="admin"><aside class="sidebar"><h2>Wedding Admin</h2><p class="small" style="color:#b9c5cc">គ្រប់គ្រងសំបុត្រអាពាហ៍ពិពាហ៍</p><div class="nav"><button class="active">⌂ Dashboard</button><button onclick="adminLogout()">🚪 Logout</button><button onclick="invitation()">♡ មើលសំបុត្រ</button><button onclick="document.getElementById('photo').click()">▣ រូបភាព</button><button onclick="shareInvitation()">↗ បង្កើត & Share</button></div></aside>
+<main class="adminmain"><div class="panel"><h1>ការកំណត់សំបុត្រ</h1><p class="small">ទិន្នន័យត្រូវបានរក្សាទុកក្នុង Supabase Database។ មានតែ Admin ដែល Login ប៉ុណ្ណោះអាចកែ និងរក្សាទុកបាន។</p>
 <div class="formgrid">
 ${field('ឈ្មោះកូនប្រុស','groom')}${field('ឈ្មោះកូនស្រី','bride')}
 ${field('ឈ្មោះឪពុកម្តាយ ខាងកូនប្រុស','groomParents')}${field('ឈ្មោះឪពុកម្តាយ ខាងកូនស្រី','brideParents')}
@@ -121,9 +163,19 @@ ${data.bankQR ? `<img src="${data.bankQR}" alt="Bank QR" style="width:180px;heig
 </main></div>`;
 }
 function field(label,key,type='text'){return `<div class="field"><label>${label}</label><input id="${key}" type="${type}" value="${esc(data[key])}"></div>`}
-function saveForm(){
+async function saveForm(){
 ['groom','bride','groomParents','brideParents','date','time','venue','maps','phone','bankName','bankAccount'].forEach(k=>data[k]=document.getElementById(k).value);
-data.thanks=document.getElementById('thanks').value;save();document.getElementById('status').innerHTML='<div class="status">បានរក្សាទុកដោយជោគជ័យ ✓</div>';
+data.thanks=document.getElementById('thanks').value;
+ if(window.supabaseClient){
+   const {error}=await window.supabaseClient.from('wedding_settings').upsert({id:1,data:data,updated_at:new Date().toISOString()});
+   if(error){document.getElementById('status').innerHTML='<div class="status" style="background:#fff0ef;color:#a94442">'+esc(error.message)+'</div>';return;}
+ }
+ save();document.getElementById('status').innerHTML='<div class="status">បានរក្សាទុកដោយជោគជ័យ ✓</div>';
+}
+async function saveRemote(){
+  await loadSupabase();
+  const {error}=await window.supabaseClient.from('wedding_settings').upsert({id:1,data:data,updated_at:new Date().toISOString()});
+  return error;
 }
 function handlePhotos(e){
   const files=[...e.target.files].slice(0, Math.max(0,4-data.gallery.length));
@@ -132,7 +184,7 @@ function handlePhotos(e){
     r.onload=()=>{
       if(!data.cover)data.cover=r.result;
       if(data.gallery.length<4)data.gallery.push(r.result);
-      save();showAdmin()
+      save();await saveRemote();showAdmin()
     };
     r.readAsDataURL(file)
   });
@@ -141,11 +193,11 @@ function handleQR(e){
   const file=e.target.files[0];
   if(!file)return;
   const r=new FileReader();
-  r.onload=()=>{data.bankQR=r.result;save();showAdmin()};
+  r.onload=async()=>{data.bankQR=r.result;save();await saveRemote();showAdmin()};
   r.readAsDataURL(file);
 }
-function removeQR(){data.bankQR='';save();showAdmin()}
-function removePhoto(i){data.gallery.splice(i,1);save();showAdmin()}
+async function removeQR(){data.bankQR='';save();await saveRemote();showAdmin()}
+async function removePhoto(i){data.gallery.splice(i,1);save();await saveRemote();showAdmin()}
 function shareInvitation(){
 let url=location.href.split('#')[0]+'#invite';
 if(navigator.share){navigator.share({title:'Wedding Invitation',text:data.groom+' & '+data.bride,url}).catch(()=>{})}
@@ -154,6 +206,6 @@ else{navigator.clipboard?.writeText(url);document.getElementById('status').inner
 function exportData(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='wedding-invitation.json';a.click()}
 function importData(e){let r=new FileReader();r.onload=()=>{try{data=JSON.parse(r.result);save();showAdmin()}catch{alert('ឯកសារ JSON មិនត្រឹមត្រូវ')}};r.readAsText(e.target.files[0])}
 function resetData(){if(confirm('Reset ទិន្នន័យទាំងអស់?')){data=structuredClone(defaults);save();showAdmin()}}
-if(location.hash==='#admin')showAdmin();else invitation();
+loadSupabase().then(()=>{loadRemoteData().then(()=>{if(location.hash==='#admin')showAdmin();else invitationRemote();})}).catch(()=>{if(location.hash==='#admin')showLogin();else invitationRemote();});
 </script>
 </body></html>
