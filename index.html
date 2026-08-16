@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#66723A">
+<meta name="description" content="សំបុត្រអាពាហ៍ពិពាហ៍ Khmer Wedding Invitation">
+<title>សំបុត្រអាពាហ៍ពិពាហ៍ | Khmer Wedding Invitation</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;500;600;700&display=swap');
+:root{--gold:#66723A;--gold2:#9AA56A;--cream:#F1F3E5;--paper:#FCFDF7;--ink:#35402A;--line:#C7CEA7;--olive:#6F7D3A;--dark:#26301F}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:'Noto Sans Khmer','Khmer OS',sans-serif;background:var(--cream)}
+.khmer{font-family:'Khmer OS Muol Light','Khmer OS Muol','Noto Sans Khmer',serif}
+.hidden{display:none!important}
+.pattern{background-color:var(--cream);background-image:
+radial-gradient(circle at 10% 20%,rgba(123,128,80,.14) 0 2px,transparent 3px),
+radial-gradient(circle at 90% 80%,rgba(123,128,80,.12) 0 2px,transparent 3px),
+linear-gradient(45deg,transparent 46%,rgba(123,128,80,.07) 47% 53%,transparent 54%),
+linear-gradient(-45deg,transparent 46%,rgba(123,128,80,.07) 47% 53%,transparent 54%);
+background-size:36px 36px,48px 48px,28px 28px,28px 28px}
+.page{min-height:100vh}.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px}
+.card{max-width:900px;width:100%;background:rgba(255,250,240,.94);border:2px solid var(--gold2);box-shadow:0 20px 60px #46532633;border-radius:22px;padding:42px;text-align:center;position:relative;overflow:hidden}
+.card:before,.card:after{content:"✦";position:absolute;color:var(--gold2);font-size:70px;opacity:.35}.card:before{top:8px;left:24px}.card:after{bottom:8px;right:24px}
+.orn{color:var(--gold);font-size:34px;letter-spacing:12px}.title{font-size:clamp(30px,6vw,64px);color:#5E6B34;margin:8px 0 12px}.subtitle{font-size:20px}
+.cover-img{width:min(440px,100%);height:300px;object-fit:cover;border-radius:220px 220px 24px 24px;border:6px solid #AAB58A;padding:4px;background:#fff;margin:24px auto}
+.names{font-size:clamp(28px,5vw,52px);color:#5E6B34}.datebox{display:flex;justify-content:center;gap:36px;margin:25px auto;max-width:580px;border:1px solid var(--line);border-radius:18px;padding:18px;background:#F7F9ED}.datebox strong{font-size:30px;color:#66723A}.btn{border:0;border-radius:10px;padding:13px 22px;background:linear-gradient(#7D8A4B,#66723A);color:white;font-size:17px;cursor:pointer;box-shadow:0 6px 16px #5E6B3433}.btn.alt{background:#fff;color:#5E6B34;border:1px solid var(--line);box-shadow:none}.btn.danger{background:#a94442}.topbar{position:sticky;top:0;z-index:20;background:#fffaf0eF;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px 18px;display:flex;justify-content:space-between;align-items:center}.content{max-width:1050px;margin:auto;padding:28px 16px 70px}.section{background:#fffaf0e8;border:1px solid var(--line);border-radius:18px;padding:24px;margin:18px 0;box-shadow:0 8px 25px #6b4a1a12}.section h2{text-align:center;color:#5E6B34}.parents{display:grid;grid-template-columns:1fr 1fr;gap:20px}.parent{border:1px solid var(--line);padding:18px;border-radius:14px;text-align:center}.map{width:100%;height:300px;border:0;border-radius:12px}.timeline{display:grid;gap:10px}.event{display:grid;grid-template-columns:110px 1fr;gap:15px;padding:12px;border-bottom:1px dashed var(--line)}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.gallery img{width:100%;height:170px;object-fit:cover;border-radius:12px;border:2px solid #D7DEB8}.thanks{text-align:center;font-size:20px;line-height:2}.admin{min-height:100vh;background:#F0F3E9;display:grid;grid-template-columns:240px 1fr}.sidebar{background:#26301F;color:white;padding:20px}.sidebar h2{margin-top:5px}.nav{display:grid;gap:8px;margin-top:25px}.nav button{background:transparent;border:0;color:#dfe6ea;text-align:left;padding:12px;border-radius:8px;cursor:pointer}.nav button.active,.nav button:hover{background:#3F4D31}.adminmain{padding:25px;max-width:1100px;width:100%}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}.field input,.field textarea{width:100%;padding:11px;border:1px solid #cbd5dc;border-radius:8px;background:white;font:inherit}.field textarea{min-height:100px}.panel{background:white;border-radius:14px;padding:22px;box-shadow:0 5px 20px #18222b14;margin-bottom:18px}.thumbs{display:flex;gap:10px;flex-wrap:wrap}.thumbs img{width:100px;height:80px;object-fit:cover;border-radius:8px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.status{padding:10px;border-radius:8px;background:#edf7ee;color:#4D6630;margin-top:10px}.small{font-size:13px;color:#6c6256}
+
+.btn:hover{filter:brightness(.96);transform:translateY(-1px)}
+.btn.alt:hover{background:#F1F4E5;border-color:var(--olive)}
+.section h2{letter-spacing:.2px}
+.topbar b{color:var(--olive)}
+@media(max-width:720px){.card{padding:24px}.datebox{gap:15px}.parents,.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.admin{grid-template-columns:1fr}.sidebar{position:static}.nav{grid-template-columns:repeat(2,1fr)}.event{grid-template-columns:1fr}.cover-img{height:240px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const KEY='khmerWeddingInvitationV1';
+const defaults={
+groom:'សុភិន',bride:'សោភា',
+groomParents:'លោក ឪពុក និង អ្នកម្តាយ ខាងកូនប្រុស',
+brideParents:'លោក ឪពុក និង អ្នកម្តាយ ខាងកូនស្រី',
+date:'2026-12-25',time:'09:00',venue:'សាលមហោស្រពអាពាហ៍ពិពាហ៍',
+maps:'https://maps.google.com/',
+phone:'012 345 678',
+bankName:'ABA Bank',
+bankAccount:'000 000 000',
+bankQR:'',
+cover:'',
+gallery:[],
+events:[
+ ['08:00','ទទួលភ្ញៀវ និងជួបជុំ'],
+ ['09:00','ពិធីសូត្រមន្ត និងពិធីអាពាហ៍ពិពាហ៍'],
+ ['11:00','ពិធីហូបភោជនាហារ'],
+ ['12:00','ថតរូប និងជូនពរ']
+],
+thanks:'យើងខ្ញុំសូមថ្លែងអំណរគុណយ៉ាងជ្រាលជ្រៅ ដែលលោកអ្នកមានវត្តមានចូលរួមក្នុងថ្ងៃពិសេស ដ៏មានន័យសំខាន់បំផុតនៃជីវិតយើង។'
+};
+let data=JSON.parse(localStorage.getItem(KEY)||'null')||defaults;
+const save=()=>localStorage.setItem(KEY,JSON.stringify(data));
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+function fmtDate(x){if(!x)return '';let d=new Date(x+'T00:00');return new Intl.DateTimeFormat('km-KH',{day:'2-digit',month:'long',year:'numeric'}).format(d)}
+function cover(){return data.cover||'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500"><rect width="100%" height="100%" fill="#efe2c1"/><text x="50%" y="48%" text-anchor="middle" font-size="42" fill="#9a711d">សំបុត្រអាពាហ៍ពិពាហ៍</text><text x="50%" y="60%" text-anchor="middle" font-size="28" fill="#b88620">Wedding Invitation</text></svg>`)}
+function invitation(){
+document.getElementById('app').innerHTML=`
+<div class="page pattern">
+<div class="topbar"><b class="khmer">សំបុត្រអាពាហ៍ពិពាហ៍</b><button class="btn alt" onclick="showAdmin()">⚙ Admin</button></div>
+<section class="hero"><div class="card">
+<div class="orn">❖ ❖ ❖</div><div class="subtitle khmer">សូមគោរពអញ្ជើញ</div>
+<h1 class="title khmer">សំបុត្រអាពាហ៍ពិពាហ៍</h1><img class="cover-img" src="${data.cover||cover()}" alt="Wedding">
+<div class="names khmer">${esc(data.groom)} & ${esc(data.bride)}</div>
+<p>សូមគោរពអញ្ជើញ លោកអ្នក អញ្ជើញចូលរួមជាភ្ញៀវកិត្តិយសក្នុងពិធីមង្គលការរបស់យើងខ្ញុំ</p>
+<div class="datebox"><div><strong>${new Date(data.date+'T00:00').getDate()}</strong><br>${esc(fmtDate(data.date))}</div><div><strong>🕘 ${esc(data.time)}</strong><br>ម៉ោង</div></div>
+<p>📍 ${esc(data.venue)}</p><button class="btn" onclick="openLetter()">បើកសំបុត្រ ♡</button>
+</div></section></div>`;
+}
+function openLetter(){
+document.getElementById('app').innerHTML=`
+<div class="page pattern"><div class="topbar"><b class="khmer">${esc(data.groom)} & ${esc(data.bride)}</b><button class="btn alt" onclick="invitation()">← ទំព័រដើម</button></div>
+<main class="content">
+<div class="section"><h2 class="khmer">អាណាព្យាបាលទាំងសងខាង</h2><div class="parents"><div class="parent"><b>ខាងកូនប្រុស</b><p>${esc(data.groomParents)}</p></div><div class="parent"><b>ខាងកូនស្រី</b><p>${esc(data.brideParents)}</p></div></div></div>
+<div class="section"><h2 class="khmer">ទីតាំងពិធី</h2><p><b>${esc(data.venue)}</b></p><iframe class="map" src="https://www.google.com/maps?q=${encodeURIComponent(data.venue)}&output=embed" loading="lazy"></iframe><div class="actions"><a class="btn" href="${esc(data.maps)}" target="_blank" rel="noopener">បើក Google Maps</a></div></div>
+<div class="section"><h2 class="khmer">របៀបវារៈ</h2><div class="timeline">${data.events.map(e=>`<div class="event"><b>${esc(e[0])}</b><span>${esc(e[1])}</span></div>`).join('')}</div></div>
+<div class="section"><h2 class="khmer">កម្រងរូបភាព</h2><div class="gallery">${Array.from({length:4},(_,i)=>data.gallery[i] ? `<img src="${data.gallery[i]}" alt="gallery ${i+1}">` : `<div style="height:170px;border:2px dashed var(--line);border-radius:12px;display:grid;place-items:center;color:#777c55;background:#F4F7E9">រូបភាព ${i+1}</div>`).join('')}</div></div>
+<div class="section thanks"><h2 class="khmer">សាពីយើង</h2><p>${esc(data.thanks)}</p><div class="orn">❖</div></div>
+<footer class="section" style="text-align:center">
+  <div class="orn" style="font-size:24px">❖</div>
+  <h2 class="khmer">ទំនាក់ទំនង & ជូនពរ</h2>
+  <p style="font-size:19px">☎ <a href="tel:${esc(data.phone)}">${esc(data.phone)}</a></p>
+  <div style="display:flex;justify-content:center;align-items:center;gap:22px;flex-wrap:wrap">
+    ${data.bankQR ? `<img src="${data.bankQR}" alt="Bank QR Code" style="width:180px;height:180px;object-fit:contain;border:1px solid var(--line);border-radius:12px;background:white;padding:8px">` : `<div style="width:180px;height:180px;border:2px dashed var(--line);border-radius:12px;display:grid;place-items:center;color:#5E6B34">QR Code<br>សម្រាប់ធនាគារ</div>`}
+    <div style="text-align:left"><b>${esc(data.bankName)}</b><br>គណនី៖ ${esc(data.bankAccount)}<br><span class="small">សូមស្កេន QR Code ដើម្បីផ្ញើជូនពរ</span></div>
+  </div>
+</footer>
+</main></div>`;
+}
+function showAdmin(){
+document.getElementById('app').innerHTML=`
+<div class="admin"><aside class="sidebar"><h2>Wedding Admin</h2><p class="small" style="color:#b9c5cc">គ្រប់គ្រងសំបុត្រអាពាហ៍ពិពាហ៍</p><div class="nav"><button class="active">⌂ Dashboard</button><button onclick="invitation()">♡ មើលសំបុត្រ</button><button onclick="document.getElementById('photo').click()">▣ រូបភាព</button><button onclick="shareInvitation()">↗ បង្កើត & Share</button></div></aside>
+<main class="adminmain"><div class="panel"><h1>ការកំណត់សំបុត្រ</h1><p class="small">ទិន្នន័យត្រូវបានរក្សាទុកក្នុង Browser របស់អ្នក។ អាច Export/Import ដើម្បីផ្ទេរទិន្នន័យ។</p>
+<div class="formgrid">
+${field('ឈ្មោះកូនប្រុស','groom')}${field('ឈ្មោះកូនស្រី','bride')}
+${field('ឈ្មោះឪពុកម្តាយ ខាងកូនប្រុស','groomParents')}${field('ឈ្មោះឪពុកម្តាយ ខាងកូនស្រី','brideParents')}
+${field('ថ្ងៃខែឆ្នាំ','date','date')}${field('ម៉ោង','time','time')}
+${field('ទីតាំង','venue')}${field('Google Maps Link','maps')}
+${field('លេខទូរសព្ទម្ចាស់កម្មវិធី','phone','tel')}${field('ឈ្មោះធនាគារ','bankName')}
+${field('លេខគណនីធនាគារ','bankAccount')}
+<div class="field full"><label>សារអរគុណ</label><textarea id="thanks">${esc(data.thanks)}</textarea></div>
+</div>
+<div class="actions"><button class="btn" onclick="saveForm()">រក្សាទុក</button><button class="btn alt" onclick="shareInvitation()">Generate / Share Invitation Link</button><button class="btn alt" onclick="exportData()">Export</button><button class="btn alt" onclick="document.getElementById('importFile').click()">Import</button><button class="btn danger" onclick="resetData()">Reset</button></div>
+<div id="status"></div></div>
+<div class="panel"><h2>QR Code ធនាគារ</h2>
+<p class="small">Upload រូប QR Code របស់ធនាគារ។ រូបនេះនឹងបង្ហាញនៅ Foot End នៃទំព័រទី២។</p>
+<input id="qrPhoto" type="file" accept="image/*" hidden onchange="handleQR(event)">
+<div class="actions"><button class="btn" onclick="document.getElementById('qrPhoto').click()">＋ Upload QR Code</button>
+${data.bankQR ? '<button class="btn alt" onclick="removeQR()">លុប QR</button>' : ''}</div>
+${data.bankQR ? `<img src="${data.bankQR}" alt="Bank QR" style="width:180px;height:180px;object-fit:contain;margin-top:15px;border:1px solid #ddd;border-radius:10px;padding:6px">` : ''}
+</div>
+<div class="panel"><h2>រូបភាព</h2><p class="small">កម្រងរូបភាពអាចដាក់បាន <b>៤ រូប</b> ប៉ុណ្ណោះ។ Upload ៤ រូបដើម្បីបំពេញ Gallery។</p><input id="photo" type="file" accept="image/*" multiple hidden onchange="handlePhotos(event)"><button class="btn" onclick="document.getElementById('photo').click()">＋ Upload រូបភាព</button><div class="thumbs" style="margin-top:15px">${data.gallery.slice(0,4).map((x,i)=>`<div><img src="${x}"><br><button class="btn alt" onclick="removePhoto(${i})">លុប</button></div>`).join('')}</div></div>
+<input id="importFile" type="file" accept=".json" hidden onchange="importData(event)">
+</main></div>`;
+}
+function field(label,key,type='text'){return `<div class="field"><label>${label}</label><input id="${key}" type="${type}" value="${esc(data[key])}"></div>`}
+function saveForm(){
+['groom','bride','groomParents','brideParents','date','time','venue','maps','phone','bankName','bankAccount'].forEach(k=>data[k]=document.getElementById(k).value);
+data.thanks=document.getElementById('thanks').value;save();document.getElementById('status').innerHTML='<div class="status">បានរក្សាទុកដោយជោគជ័យ ✓</div>';
+}
+function handlePhotos(e){
+  const files=[...e.target.files].slice(0, Math.max(0,4-data.gallery.length));
+  files.forEach(file=>{
+    let r=new FileReader();
+    r.onload=()=>{
+      if(!data.cover)data.cover=r.result;
+      if(data.gallery.length<4)data.gallery.push(r.result);
+      save();showAdmin()
+    };
+    r.readAsDataURL(file)
+  });
+}
+function handleQR(e){
+  const file=e.target.files[0];
+  if(!file)return;
+  const r=new FileReader();
+  r.onload=()=>{data.bankQR=r.result;save();showAdmin()};
+  r.readAsDataURL(file);
+}
+function removeQR(){data.bankQR='';save();showAdmin()}
+function removePhoto(i){data.gallery.splice(i,1);save();showAdmin()}
+function shareInvitation(){
+let url=location.href.split('#')[0]+'#invite';
+if(navigator.share){navigator.share({title:'Wedding Invitation',text:data.groom+' & '+data.bride,url}).catch(()=>{})}
+else{navigator.clipboard?.writeText(url);document.getElementById('status').innerHTML='<div class="status">Invitation Link ត្រូវបាន Copy: '+esc(url)+'</div>'}
+}
+function exportData(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='wedding-invitation.json';a.click()}
+function importData(e){let r=new FileReader();r.onload=()=>{try{data=JSON.parse(r.result);save();showAdmin()}catch{alert('ឯកសារ JSON មិនត្រឹមត្រូវ')}};r.readAsText(e.target.files[0])}
+function resetData(){if(confirm('Reset ទិន្នន័យទាំងអស់?')){data=structuredClone(defaults);save();showAdmin()}}
+if(location.hash==='#admin')showAdmin();else invitation();
+</script>
+</body></html>
